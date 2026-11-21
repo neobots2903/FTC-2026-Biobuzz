@@ -29,11 +29,12 @@ public class Shooter {
         shooterServo = sAdjuster;
         intakeMotor = iMotor;
         intakeFlywheel = iServo;
-        //P was 1.17
+        //P was 1.17: Possible to do (F * (12 / voltage)) to compensate?
         shooterMotor.setVelocityPIDFCoefficients(2.0,0.0,0.0,16.6);
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        distanceTable.add(0.0, 1000);
+        distanceTable.add(0.0, 1000); // MAY BE TOO LOW
+        distanceTable.add(40.0, 2000);
         distanceTable.add(55.4,2500.0);
         distanceTable.add(64.0,2750.0);
         distanceTable.add(75.0, 3000.0);

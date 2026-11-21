@@ -16,19 +16,21 @@ public class TeleOpMain extends LinearOpMode {
         // telemetry.update();
 
         waitForStart();
-
+        robot.Apriltag.telemetryAprilTag(telemetry);
         while (opModeIsActive()) {
             //Resets forward to where ever the robot is facing
-            robot.Apriltag.telemetryAprilTag(telemetry);
+
             if (gamepad1.options){
                 robot.drive.yawReset();
             }
             //Drive function
             robot.drive.drive(gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
             //These 2 spin the intake
+            //Output
             if (gamepad2.a){
                 robot.shooter.spin(1.0);
             }
+            //Intake
             if (gamepad2.x){
                 robot.shooter.spin(-1.0);
             }
@@ -37,9 +39,11 @@ public class TeleOpMain extends LinearOpMode {
                 robot.shooter.spin(0.0);
             }
             //Shooter control
-            robot.shooter.setShooterRPM((int)(3000.0 * gamepad2.right_trigger));
+            if (gamepad2.left_trigger > 0.05){
+            robot.shooter.setShooterRPM((int)(3000.0 * gamepad2.left_trigger));
+            }
             //Shooting function
-            if (gamepad2.right_bumper){
+            if (gamepad2.right_trigger_pressed){
                 double distanceFromHive = robot.Apriltag.getDistanceFromHiveStructure();
                 double RPM = robot.shooter.distanceToRPM(distanceFromHive);
                 robot.shooter.setShooterRPM((int)RPM);
@@ -61,7 +65,7 @@ public class TeleOpMain extends LinearOpMode {
                 // find the numbers later
             }
             //Spins index wheel
-            if (gamepad2.left_trigger_pressed){
+            if (gamepad2.right_bumper){
                 robot.shooter.indexSpin(-1.0);
                 //robot.shooter.shooterState();
             } else {
