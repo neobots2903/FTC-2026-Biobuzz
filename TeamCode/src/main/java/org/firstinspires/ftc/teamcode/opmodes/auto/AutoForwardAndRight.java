@@ -4,8 +4,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Robot;
 
-@Autonomous(name = "AutoForwardAndLeft", group = "Competition")
-public class AutoForwardAndLeft extends LinearOpMode {
+@Autonomous(name = "AutoForwardAndRight17", group = "Competition")
+public class AutoForwardAndRight extends LinearOpMode {
     private final Robot robot = new Robot();
 // blue auto 1 is 80 inches forward
 // blue auto 2 is 23 inches forward, and we need to move to the right a little

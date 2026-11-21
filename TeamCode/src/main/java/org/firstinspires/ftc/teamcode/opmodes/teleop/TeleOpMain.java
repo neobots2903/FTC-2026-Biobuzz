@@ -16,10 +16,10 @@ public class TeleOpMain extends LinearOpMode {
         // telemetry.update();
 
         waitForStart();
-        robot.Apriltag.telemetryAprilTag(telemetry);
+
         while (opModeIsActive()) {
             //Resets forward to where ever the robot is facing
-
+            robot.Apriltag.telemetryAprilTag(telemetry);
             if (gamepad1.options){
                 robot.drive.yawReset();
             }
@@ -39,22 +39,24 @@ public class TeleOpMain extends LinearOpMode {
                 robot.shooter.spin(0.0);
             }
             //Shooter control
-            if (gamepad2.left_trigger > 0.05){
+            if (gamepad2.left_trigger > 0.05){ // maybe make this an else-if under the right trigger?
             robot.shooter.setShooterRPM((int)(3000.0 * gamepad2.left_trigger));
             }
             //Shooting function
             if (gamepad2.right_trigger_pressed){
                 double distanceFromHive = robot.Apriltag.getDistanceFromHiveStructure();
                 double RPM = robot.shooter.distanceToRPM(distanceFromHive);
+                telemetry.addData("\n==== (Right trigger distance %d)", distanceFromHive);
+                telemetry.addData("\n==== (Right trigger RPM: %d) ", RPM);
                 robot.shooter.setShooterRPM((int)RPM);
             } else {
                 robot.shooter.shooterStop();
             }
-            if (robot.shooter.getRPM()>500){
-                robot.Apriltag.setEnabled(false);
-            } else {
-                robot.Apriltag.setEnabled(true);
-            }
+//            if (robot.shooter.getRPM()>500){
+//                robot.Apriltag.setEnabled(false);
+//            } else {
+//                robot.Apriltag.setEnabled(true);
+//            }
             //These 2 set position for shooter
             if (gamepad2.b){
                 robot.shooter.shooterMove(0.25);
@@ -94,10 +96,9 @@ public class TeleOpMain extends LinearOpMode {
             // telemetry.update();
             //These show the shooter speed on the driver station
             double shooterSpeed = robot.shooter.getRPM();
-            telemetry.addLine(String.format("\n==== (Shooter RPM: %d) ", robot.shooter.getRPM()));
+            telemetry.addLine(String.format("\n==== (Shooter actual RPM: %d) ", robot.shooter.getRPM()));
             telemetry.addLine(String.format("\n==== (Distance: %.1f)", robot.Apriltag.getDistanceFromHiveStructure()));
             telemetry.addLine(String.format("\n==== (Set point RPM: %.1f) ", robot.shooter.getSetPoint()));
-            telemetry.addLine(Double.toString(shooterSpeed));
             telemetry.update();
         }
     }

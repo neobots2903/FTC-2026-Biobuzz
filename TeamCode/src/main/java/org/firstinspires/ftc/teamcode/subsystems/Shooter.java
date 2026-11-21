@@ -85,10 +85,10 @@ public class Shooter {
         shooterMotor.setVelocity(shooterVelocity);
     }
     public double distanceToRPM(double distance){
-        if (distance > 10.0 && distance < 65.5){
+        if (distance > 0.0 && distance < 75.0){
             return distanceTable.get(distance);
         }
-        return 0.0;
+        return -0.1;
     }
     public double getSetPoint(){
         return shooterVelocitySetPoint;
