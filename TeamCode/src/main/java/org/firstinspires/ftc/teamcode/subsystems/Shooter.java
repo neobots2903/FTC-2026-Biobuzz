@@ -6,17 +6,22 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.arcrobotics.ftclib.util.InterpLUT;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
+
 public class Shooter {
     double shooterPowah = 0.0;
     DcMotorEx shooterMotor;
     Servo shooterServo;
     private DcMotor intakeMotor;
-    private CRServo intakeFlywheel;
+    private DcMotorEx intakeFlywheel;
+    private final VoltageSensor voltage;
     private boolean pollenNectar = true; //pollen is true, nectar is false
     private final double pollenSpeed = 0.82;
     private final double nectarSpeed = 0.78;
     double shooterVelocitySetPoint = 0;
     double shooterMotorTicks = 28;
+    private static final double F = 16.6; //The F in PID tuning
+    private static final double tuningVoltage = 12.0; //The baseline voltage for tuning
     private final InterpLUT distanceTable =new InterpLUT();
 ///Shooter motor has 28 encoder ticks and no gear reduction, shooter flywheel diameter is 3.5 inches
     public void spin(double power) {
@@ -24,13 +29,12 @@ public class Shooter {
     }
 
 
-    public Shooter(DcMotorEx sMotor, DcMotor iMotor, Servo sAdjuster, CRServo iServo) {
+    public Shooter(DcMotorEx sMotor, DcMotor iMotor, Servo sAdjuster, DcMotorEx indexMotor, VoltageSensor inVoltage) {
         shooterMotor = sMotor;
         shooterServo = sAdjuster;
         intakeMotor = iMotor;
-        intakeFlywheel = iServo;
-        //P was 1.17: Possible to do (F * (12 / voltage)) to compensate?
-        shooterMotor.setVelocityPIDFCoefficients(2.0,0.0,0.0,16.6);
+        intakeFlywheel = indexMotor;
+        voltage = inVoltage;
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         distanceTable.add(0.0, 1000); // MAY BE TOO LOW
@@ -57,6 +61,7 @@ public class Shooter {
         }
 
     };*/
+
     public void shooterMove(double move){
         shooterServo.setPosition(move);
     }
@@ -80,6 +85,10 @@ public class Shooter {
     /*Function below calculates shooter ticks per second by dividing RPM by 60 seconds and
     multiplies that result by 28, aka the shooter motor ticks per revolution*/
     public void setShooterRPM(int RPM){
+        double vM = (tuningVoltage/voltage.getVoltage());
+
+        //P was 1.17: Possible to do (F * (12 / voltage)) to compensate?
+        shooterMotor.setVelocityPIDFCoefficients(2.0 * vM,0.0,0.0,F * vM);
         shooterVelocitySetPoint = RPM;
         double shooterVelocity = (RPM / 60.0) * shooterMotorTicks;
         shooterMotor.setVelocity(shooterVelocity);

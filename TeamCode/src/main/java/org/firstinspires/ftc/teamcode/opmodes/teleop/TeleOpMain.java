@@ -60,15 +60,13 @@ public class TeleOpMain extends LinearOpMode {
             //These 2 set position for shooter
             if (gamepad2.b){
                 robot.shooter.shooterMove(0.25);
-                //we gotta find the numbers later
             }
             if (gamepad2.y){
                 robot.shooter.shooterMove(1.0);
-                // find the numbers later
             }
             //Spins index wheel
             if (gamepad2.right_bumper){
-                robot.shooter.indexSpin(-1.0);
+                robot.shooter.indexSpin(1.0);
                 //robot.shooter.shooterState();
             } else {
                 robot.shooter.indexSpin(0.0);

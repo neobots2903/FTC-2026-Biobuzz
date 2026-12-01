@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.teamcode.subsystems.AprilTagSubsystem;
@@ -39,7 +40,8 @@ public class Robot {
             hwMap.get(DcMotorEx.class, "shooterMotor"),
             hwMap.get(DcMotor.class, "intakeMotor"),
             hwMap.get(Servo.class, "shooterServo"),
-            hwMap.get(CRServo.class, "intakeFlywheel")
+            hwMap.get(DcMotorEx.class, "intakeFlywheel"),
+            hwMap.get(VoltageSensor.class, "Control Hub")
         );
        Apriltag = new AprilTagSubsystem(hwMap.get(WebcamName.class, "Webcam 1"));
 
