@@ -20,7 +20,7 @@ public class Shooter {
     private final double nectarSpeed = 0.78;
     double shooterVelocitySetPoint = 0;
     double shooterMotorTicks = 28;
-    private static final double F = 16.6; //The F in PID tuning
+    private static final double F = 18.2; //The F in PID tuning
     private static final double tuningVoltage = 12.0; //The baseline voltage for tuning
     private final InterpLUT distanceTable =new InterpLUT();
 ///Shooter motor has 28 encoder ticks and no gear reduction, shooter flywheel diameter is 3.5 inches
@@ -42,6 +42,7 @@ public class Shooter {
         distanceTable.add(55.4,2500.0);
         distanceTable.add(64.0,2750.0);
         distanceTable.add(75.0, 3000.0);
+        distanceTable.add(80, 3100);
         distanceTable.createLUT();
     }
     public void indexSpin(double indexSpeed){intakeFlywheel.setPower(indexSpeed);}
@@ -88,14 +89,14 @@ public class Shooter {
         double vM = (tuningVoltage/voltage.getVoltage());
 
         //P was 1.17: Possible to do (F * (12 / voltage)) to compensate?
-        shooterMotor.setVelocityPIDFCoefficients(2.0 * vM,0.0,0.0,F * vM);
+        shooterMotor.setVelocityPIDFCoefficients((F * vM) * 0.5,0.0,0.0,F * vM);
         shooterVelocitySetPoint = RPM;
         double shooterVelocity = (RPM / 60.0) * shooterMotorTicks;
         shooterMotor.setVelocity(shooterVelocity);
     }
     public double distanceToRPM(double distance){
-        if (distance > 0.0 && distance < 75.0){
-            return distanceTable.get(distance);
+        if (distance > 0.0 && distance < 80.0){
+            return distanceTable.get(distance) + 50;
         }
         return -0.1;
     }
