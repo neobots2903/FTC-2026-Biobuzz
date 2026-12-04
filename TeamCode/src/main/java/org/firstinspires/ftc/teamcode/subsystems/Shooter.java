@@ -74,11 +74,10 @@ public class Shooter {
     }
     //Checks if shooter is at correct RPM
     public boolean readyToShoot () {
-        if ((shooterVelocitySetPoint + 200) > getRPM() && getRPM() > (shooterVelocitySetPoint - 200)) {
-            return true;
-        } else {
+        if (shooterVelocitySetPoint <= 0) {
             return false;
         }
+        return (shooterVelocitySetPoint + 200) > getRPM() && getRPM() > (shooterVelocitySetPoint - 200);
     }
     public void shooterState(){
         this.pollenNectar = !pollenNectar;
@@ -95,10 +94,13 @@ public class Shooter {
         shooterMotor.setVelocity(shooterVelocity);
     }
     public double distanceToRPM(double distance){
-        if (distance > 0.0 && distance < 80.0){
-            return distanceTable.get(distance) + 50;
+        if (distance <= 0.0){
+            return 2500.0; // Fallback RPM if no AprilTag has been seen yet
         }
-        return -0.1;
+        if (distance >= 80.0){
+            return distanceTable.get(80.0) + 50; // Clamp to max distance in table
+        }
+        return distanceTable.get(distance) + 50;
     }
     public double getSetPoint(){
         return shooterVelocitySetPoint;
