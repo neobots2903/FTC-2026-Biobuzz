@@ -22,7 +22,7 @@ public class TeleOpImproved extends LinearOpMode {
         // telemetry.update();
 
         waitForStart();
-
+        robot.shooter.shooterMove(0.25);
         while (opModeIsActive()) {
             //Resets forward to where ever the robot is facing
             robot.Apriltag.telemetryAprilTag(telemetry);
@@ -32,15 +32,17 @@ public class TeleOpImproved extends LinearOpMode {
             //Drive function
             robot.drive.drive(gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
             //Intake spinner controls
-            if (gamepad2.right_trigger_pressed){
+            if (gamepad2.right_trigger_pressed && robot.shooter.readyToShoot()){
                 robot.shooter.spin(-1.0);
-            } else if(gamepad2.left_bumper){
+            } else if(gamepad2.left_bumper) {
                 robot.shooter.spin(1.0);
+            } else if(gamepad2.left_trigger_pressed){
+                robot.shooter.spin(-1.0);
             } else {
                 robot.shooter.spin(0.0);
             }
             //indexer controls
-            if (gamepad2.right_trigger_pressed){
+            if (gamepad2.right_trigger_pressed && robot.shooter.readyToShoot()){
                 robot.shooter.indexSpin(1.0);
             } else if(gamepad2.left_bumper){
                 robot.shooter.indexSpin(-1.0);
@@ -53,12 +55,12 @@ public class TeleOpImproved extends LinearOpMode {
             //Shooter flywheel controls
             if (gamepad2.right_trigger_pressed){
                 double distanceFromHive = robot.Apriltag.getDistanceFromHiveStructure();
-                double RPM = robot.shooter.distanceToRPM(distanceFromHive);
+                double RPM = robot.shooter.distanceToRPM(distanceFromHive) + shooterFlywheelRPM;
                 telemetry.addData("\n==== (Right trigger distance %d)", distanceFromHive);
                 telemetry.addData("\n==== (Right trigger RPM: %d) ", RPM);
                 robot.shooter.setShooterRPM((int)RPM);
             } else if(gamepad2.left_bumper){
-                robot.shooter.setShooterRPM(-500);
+                robot.shooter.setShooterRPM(-10000);
             } else {
                 robot.shooter.shooterStop();
             }

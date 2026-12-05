@@ -20,7 +20,7 @@ public class Shooter {
     private final double nectarSpeed = 0.78;
     double shooterVelocitySetPoint = 0;
     double shooterMotorTicks = 28;
-    private static final double F = 18.2; //The F in PID tuning
+    private static final double F = 18.4; //The F in PID tuning
     private static final double tuningVoltage = 12.0; //The baseline voltage for tuning
     private final InterpLUT distanceTable =new InterpLUT();
 ///Shooter motor has 28 encoder ticks and no gear reduction, shooter flywheel diameter is 3.5 inches
@@ -88,7 +88,7 @@ public class Shooter {
     public void setShooterRPM(int RPM){
         double vM = (tuningVoltage/voltage.getVoltage());
 
-        //P was 1.17: Possible to do (F * (12 / voltage)) to compensate?
+        // TODO: Maybe decouple P from F, and set a static P value, like 2 maybe?
         shooterMotor.setVelocityPIDFCoefficients((F * vM) * 0.5,0.0,0.0,F * vM);
         shooterVelocitySetPoint = RPM;
         double shooterVelocity = (RPM / 60.0) * shooterMotorTicks;
