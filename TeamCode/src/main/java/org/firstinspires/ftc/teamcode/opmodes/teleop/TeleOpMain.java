@@ -58,12 +58,6 @@ public class TeleOpMain extends LinearOpMode {
 //                robot.Apriltag.setEnabled(true);
 //            }
             //These 2 set position for shooter
-            if (gamepad2.b){
-                robot.shooter.shooterMove(0.25);
-            }
-            if (gamepad2.y){
-                robot.shooter.shooterMove(1.0);
-            }
             //Spins index wheel
             if (gamepad2.right_bumper){
                 robot.shooter.indexSpin(1.0);
@@ -71,6 +65,7 @@ public class TeleOpMain extends LinearOpMode {
             } else {
                 robot.shooter.indexSpin(0.0);
             }
+
             // https://gm0.org/en/latest/docs/software/tutorials/gamepad.html
             // robot.drive.driveCartesian(
             //     -gamepad1.left_stick_y,

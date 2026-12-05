@@ -31,8 +31,8 @@ public class AutoCornerShoot extends LinearOpMode {
             idle();
         }
         robot.shooter.indexSpin(-1.0);
-        robot.shooter.spin(-1.0);
-        while (shotCount < 4) {
+        robot.shooter.spin(1.0);
+        while (shotCount < 3) {
             if (robot.shooter.getRPM() < (RPM - 200)) {
                 shotCount++;
             }
